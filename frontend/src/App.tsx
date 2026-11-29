@@ -129,37 +129,41 @@ function App() {
           </p>
         </section>
 
-        <div className="workspace">
-          <InstructionConsole
-            source={source}
-            loadingAction={loadingAction}
-            onSourceChange={setSource}
-            onAnalyze={analyze}
-            onExecute={execute}
-          />
-          <AnalysisStatus
-            ok={result?.ok ?? null}
-            errors={result?.errors ?? []}
-            transportError={transportError}
-            successMessage={
-              lastAction === 'execute'
-                ? 'Validación semántica y ejecución transaccional completadas correctamente.'
-                : undefined
-            }
-          />
-          <ExecutionResults results={executionResults} ir={ir} />
-          <div className="results-grid">
-            <TokenTable tokens={result?.tokens ?? []} />
-            <AstViewer ast={result?.ast ?? null} />
-          </div>
-        </div>
-
         <DevicePanel
           devices={devices}
           loading={devicesLoading}
           error={devicesError}
           onRetry={loadDevices}
         />
+
+        <div className="workspace">
+          <div className="workspace-top">
+            <InstructionConsole
+              source={source}
+              loadingAction={loadingAction}
+              onSourceChange={setSource}
+              onAnalyze={analyze}
+              onExecute={execute}
+            />
+            <aside className="workspace-side">
+              <AnalysisStatus
+                ok={result?.ok ?? null}
+                errors={result?.errors ?? []}
+                transportError={transportError}
+                successMessage={
+                  lastAction === 'execute'
+                    ? 'Validación semántica y ejecución transaccional completadas correctamente.'
+                    : undefined
+                }
+              />
+              <ExecutionResults results={executionResults} ir={ir} />
+            </aside>
+          </div>
+          <div className="results-grid">
+            <TokenTable tokens={result?.tokens ?? []} />
+            <AstViewer ast={result?.ast ?? null} />
+          </div>
+        </div>
       </main>
 
       <footer>

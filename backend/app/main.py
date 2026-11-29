@@ -20,7 +20,7 @@ async def lifespan(application: FastAPI):
         application.state.database_ready = True
     except SQLAlchemyError:
         application.state.database_ready = False
-        logger.error("PostgreSQL no está disponible; las rutas de compilación continúan activas.")
+        logger.exception("PostgreSQL no está disponible; las rutas de compilación continúan activas.")
     yield
 
 app = FastAPI(
