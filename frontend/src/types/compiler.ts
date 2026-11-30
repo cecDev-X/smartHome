@@ -48,6 +48,7 @@ export interface ExecutionResult {
 
 export interface ExecuteResponse extends ParseResponse {
   ir: Array<Record<string, unknown>>
+  optimized_ir: Array<Record<string, unknown>>
   results: ExecutionResult[]
   devices: Device[]
 }

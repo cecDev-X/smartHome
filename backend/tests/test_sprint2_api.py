@@ -66,13 +66,14 @@ def test_compile_error_does_not_modify_state(db_session):
     assert DeviceRepository(db_session).get_by_identifier("luz_sala").current_state == "OFF"
 
 
-def test_unimplemented_construct_is_clear_and_atomic(db_session):
+def test_notify_executes_and_persists_notification(db_session):
     response = client.post(
         "/api/execute",
         json={"source": 'ENCENDER luz_sala\nNOTIFICAR "Hola"'},
     )
     body = response.json()
-    assert body["ok"] is False
-    assert body["errors"][0]["code"] == "EXECUTION_NOT_IMPLEMENTED"
+    assert response.status_code == 200
+    assert body["ok"] is True
+    assert body["results"][1]["command"] == "NOTIFICAR"
     db_session.expire_all()
-    assert DeviceRepository(db_session).get_by_identifier("luz_sala").current_state == "OFF"
+    assert DeviceRepository(db_session).get_by_identifier("luz_sala").current_state == "ON"

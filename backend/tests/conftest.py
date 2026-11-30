@@ -16,6 +16,7 @@ from app.database.config import get_database_settings
 from app.domain.devices import INITIAL_DEVICES
 from app.models.device import Device
 from app.models.execution_log import ExecutionLog
+from app.models.notification import Notification
 from app.repositories.device_repository import seed_initial_devices
 
 

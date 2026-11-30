@@ -21,6 +21,7 @@ function App() {
   const [devicesError, setDevicesError] = useState<string | null>(null)
   const [executionResults, setExecutionResults] = useState<ExecutionResult[]>([])
   const [ir, setIr] = useState<Array<Record<string, unknown>>>([])
+  const [optimizedIr, setOptimizedIr] = useState<Array<Record<string, unknown>>>([])
   const [lastAction, setLastAction] = useState<'analyze' | 'execute' | null>(null)
 
   const loadDevices = useCallback(async () => {
@@ -60,6 +61,7 @@ function App() {
     setTransportError(null)
     setExecutionResults([])
     setIr([])
+    setOptimizedIr([])
     try {
       setResult(await parseSource(source))
     } catch (error) {
@@ -80,11 +82,13 @@ function App() {
     setTransportError(null)
     setExecutionResults([])
     setIr([])
+    setOptimizedIr([])
     try {
       const response = await executeSource(source)
       setResult(response)
       setExecutionResults(response.results)
       setIr(response.ir)
+      setOptimizedIr(response.optimized_ir ?? [])
       if (response.ok) {
         setDevices(response.devices)
         setDevicesError(null)
@@ -156,7 +160,7 @@ function App() {
                     : undefined
                 }
               />
-              <ExecutionResults results={executionResults} ir={ir} />
+              <ExecutionResults results={executionResults} ir={ir} optimizedIr={optimizedIr} />
             </aside>
           </div>
           <div className="results-grid">

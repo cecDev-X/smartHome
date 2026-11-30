@@ -37,6 +37,21 @@ class HealthResponse(BaseModel):
     version: str
 
 
+class NotificationResponse(BaseModel):
+    id: int
+    message: str
+    created_at: str
+
+
+class ExecutionLogResponse(BaseModel):
+    id: int
+    device_identifier: str
+    operation: str
+    previous_state: str
+    new_state: str
+    executed_at: str
+
+
 class DeviceResponse(BaseModel):
     id: int
     identifier: str
@@ -63,6 +78,7 @@ class ExecuteResponse(BaseModel):
     tokens: List[TokenResponse]
     ast: Optional[Dict[str, Any]] = None
     ir: List[Dict[str, Any]]
+    optimized_ir: List[Dict[str, Any]] = []
     results: List[ExecutionResultResponse]
     devices: List[DeviceResponse]
     errors: List[ErrorResponse]

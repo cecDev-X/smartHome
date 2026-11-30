@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.domain.devices import INITIAL_DEVICES
 from app.models.device import Device
 from app.models.execution_log import ExecutionLog
+from app.models.notification import Notification
 
 
 class DeviceRepository:
@@ -41,6 +42,20 @@ class DeviceRepository:
         self.session.add(entry)
         self.session.flush()
         return entry
+
+
+class NotificationRepository:
+    def __init__(self, session: Session):
+        self.session = session
+
+    def add(self, message: str) -> Notification:
+        notification = Notification(message=message)
+        self.session.add(notification)
+        self.session.flush()
+        return notification
+
+    def list_all(self) -> List[Notification]:
+        return list(self.session.scalars(select(Notification).order_by(Notification.id)).all())
 
 
 def seed_initial_devices(session: Session) -> None:

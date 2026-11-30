@@ -81,11 +81,11 @@ def test_semantic_errors_keep_source_position_and_collect_multiple_errors():
         'NOTIFICAR "Hola"',
         'ENVIAR CORREO A "a@b.com" MENSAJE "Hola"',
         "SI temperatura > 30 ENTONCES ENCENDER ventilador1",
+        'SI luz_sala == ENCENDIDA ENTONCES APAGAR luz_sala',
     ],
 )
-def test_sprint3_constructs_are_rejected_for_execution(source):
-    error = analyze(source)[0]
-    assert error.code == "EXECUTION_NOT_IMPLEMENTED"
+def test_sprint3_constructs_are_valid(source):
+    assert analyze(source) == []
 
 
 def test_symbol_table_reflects_repository_state_without_a_second_state_store():
